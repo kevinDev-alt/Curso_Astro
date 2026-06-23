@@ -1,7 +1,8 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css'
 import NavBar from "../components/NavBar.astro";
-interface props{
+interface Props{
     title?: String; //Defino el tipo de mi variable
     age?: number;
     isActive?: boolean;
@@ -16,10 +17,16 @@ const {title} = Astro.props;
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+
+		<!--<link rel="stylesheet" href="styles/global.css"  -->
+
+		<ClientRouter />
 	</head>
 	<body>
 		<NavBar></NavBar>
 
-        <slot/>
+		<main>
+			<slot/>
+		</main>
     </body>
 </html>
